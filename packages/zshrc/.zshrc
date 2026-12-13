@@ -91,6 +91,7 @@ source "$_dotfiles_zsh_dir/git.zsh"
 source "$_dotfiles_zsh_dir/worktrees.zsh"
 source "$_dotfiles_zsh_dir/gsuggest.zsh"
 source "$_dotfiles_zsh_dir/fzf.zsh"
+source "$_dotfiles_zsh_dir/pacman.zsh"
 unset _dotfiles_zsh_dir
 
 # Machine-local environment overrides; keep this file outside the repository.

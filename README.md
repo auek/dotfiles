@@ -189,5 +189,6 @@ Prerequisites and component-specific commands are in the
 ## Further details
 
 - [Arch Hyprland setup](docs/setup_hyprland.md)
+- [Installed packages and why](docs/packages.md)
 - [WSL2 setup](docs/setup_wsl.md)
 - [Maintainer reference](AGENTS.md)

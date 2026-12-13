@@ -15,10 +15,10 @@ bash setup.sh --full --hyprland
 ```
 
 `--hyprland` also works with `--slim`. It rejects the server profile, other
-distributions, and WSL before installation. Setup installs the package list
-below, links the workstation and desktop packages, creates the local Lua
-entrypoint if absent, registers user units when possible, and opts into tty1
-autostart. It does not start Hyprland or change drivers or boot settings.
+distributions, and WSL before installation. Setup installs the desktop packages
+listed in [Installed packages](packages.md#desktop-hyprland), links the
+workstation and desktop packages, creates the local Lua entrypoint if absent,
+registers user units when possible, and opts into tty1 autostart. It does not start Hyprland or change drivers or boot settings.
 
 ## Verification status
 
@@ -33,32 +33,8 @@ autostart. It does not start Hyprland or change drivers or boot settings.
 
 ## Install packages
 
-For reference or manual installation, Arch's official repositories provide the
-Hyprland stack and session utilities used by the configuration:
-
-```bash
-sudo pacman -Syu --needed \
-  hyprland hypridle xdg-desktop-portal-hyprland \
-  foot mako lxqt-policykit waybar wofi swaybg \
-  grim slurp wl-clipboard cliphist nautilus sushi playerctl wtype libnotify
-```
-
-| Package | Purpose |
-|---|---|
-| `hyprland` | Wayland compositor |
-| `hypridle` | Turns displays off and suspends the system after inactivity |
-| `xdg-desktop-portal-hyprland` | Desktop portal backend for Hyprland |
-| `foot` | Default terminal emulator for the Hyprland configuration |
-| `mako` | Notification daemon |
-| `lxqt-policykit` | Polkit authentication agent (`lxqt-policykit-agent`) |
-| `waybar` | Top status bar with workspaces, window title, audio, network, tray, and clock |
-| `wofi` | Application launcher |
-| `swaybg` | Wallpaper renderer |
-| `grim`, `slurp`, `wl-clipboard` | Cropped screenshots saved to disk and copied to the clipboard |
-| `cliphist` | Session-only clipboard history for text and images |
-| `wtype` | Types personal snippets into the focused window (`snippet-type`) |
-| `libnotify` | `notify-send`, used for the monitor-screenshot and snippet-error notifications |
-| `playerctl` | Media-key controls and the `playerctld` daemon for most-recently-active player selection |
+`setup.sh --hyprland` installs the desktop packages. The full list, with the
+reason for each package, is in [Installed packages](packages.md#desktop-hyprland).
 
 Mako's Stow-managed configuration uses the same Everforest colors, compact
 geometry, and urgency states as Waybar and Wofi. It is started automatically by

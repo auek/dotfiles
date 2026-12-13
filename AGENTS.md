@@ -32,6 +32,7 @@ dotfiles/
 │   ├── backlog.md            # Deferred ideas and planned features
 │   ├── plans/                # Detailed implementation plans
 │   │   └── archive/          # Completed plans kept for reference
+│   ├── packages.md           # Explicitly installed Arch packages and why; the only package list
 │   ├── setup_hyprland.md     # Arch desktop setup, migration, and customization
 │   ├── setup_wsl.md          # WSL2-specific setup notes
 ├── scripts/                  # Repo-only utilities: theme generator, palettes, templates, misc scripts
@@ -55,7 +56,7 @@ dotfiles/
     ├── bashrc-server/.bashrc # Minimal Bash config for servers
     ├── readline/.inputrc     # Shared Bash keybindings for workstation and server shells
     ├── vim-server/.vimrc     # Minimal Vim config for servers
-    ├── zshrc/               # .zshrc startup + .config/zsh feature modules (Git, tmx, helpers, FZF)
+    ├── zshrc/               # .zshrc startup + .config/zsh feature modules (Git, tmx, helpers, FZF, pacman)
     ├── zprofile/.zprofile    # Login shim PATH and opt-in Arch tty1 Hyprland autostart
     ├── tmux-server/.tmux.conf # Server tmux config; new panes/windows inherit cwd
     ├── tmux/                # Workstation tmux config; cwd inheritance, RGB, and recovery loading
@@ -163,7 +164,7 @@ Project version files still override either global default.
 environment overrides. Keep that file outside the repository; never Stow or
 commit its contents.
 Shared interactive features live in `packages/zshrc/.config/zsh/`: helpers,
-tmx, Git, worktrees, commit suggestions, and FZF. `.zshrc` sources them explicitly
+tmx, Git, worktrees, commit suggestions, FZF, and pacman (`pkgs`, `pkgs-recent`). `.zshrc` sources them explicitly
 after Oh My Zsh, relative to its resolved entrypoint so existing Stow links work
 before restowing. Keep startup ordering visible and private overrides last.
 Oh My Zsh initializes completion once after setting plugin paths; do not run
@@ -375,7 +376,8 @@ Right Alt + `[`, `;`, and `'` produce å, ö, and ä.
 - `.zprofile` requires that marker for guarded Arch tty1 autostart. Unlinking
   packages does not remove local preferences; re-running `--hyprland` opts in.
 - Keep startup, migration, customization, and optional GTK theme instructions
-  in `docs/setup_hyprland.md`. External GTK installation is not automated.
+  in `docs/setup_hyprland.md`. Keep the desktop package list and each package's
+  reason in `docs/packages.md`, matching the `pacman` call in `setup.sh`. External GTK installation is not automated.
 
 ## Repository visibility
 

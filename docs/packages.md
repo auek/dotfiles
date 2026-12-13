@@ -7,9 +7,10 @@ package list.
 Only explicitly installed packages are listed (`pacman -Qe`); dependencies are not.
 Packages kept private are recorded outside the repository in
 `~/.secrets/packages`, one `name=reason` per line. Browse with `pkgs`, and see recent
-explicit installs with `pkgs-recent`. After a successful `sudo pacman -S` or `-U`,
-the shell lists any explicit package without a reason (`pkgs-undocumented` does
-the same on demand). All of these are in `packages/zshrc/.config/zsh/pacman.zsh`.
+explicit installs with `pkgs --recent`. After a successful `sudo pacman -S` or
+`-U`, the shell lists any explicit package without a reason (`pkgs --undocumented`
+does the same on demand). See `pkgs --help`; all of it is in
+`packages/zshrc/.config/zsh/pacman.zsh`.
 
 ## Desktop (Hyprland)
 

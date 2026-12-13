@@ -1,4 +1,4 @@
-# Installed-package discovery helpers (Arch only).
+# Installed-package discovery helpers (Arch only): `pkgs --help`.
 #
 # Useful pacman filters:
 #   pacman -Qe     explicitly installed
@@ -14,28 +14,58 @@ if command -v pacman >/dev/null 2>&1; then
   _pkgs_doc=${${(%):-%x}:A:h:h:h:h:h}/docs/packages.md
   _pkgs_private=$HOME/.secrets/packages
 
-  # Browse explicitly installed packages with their pacman details.
-  if command -v fzf >/dev/null 2>&1; then
-    pkgs() {
-      pacman -Qqe | fzf --preview 'pacman -Qi {}'
-    }
-  fi
+  _pkgs_usage() {
+    print -r -- 'Usage: pkgs [-r | -u | -h]
+  (no option)         browse explicitly installed packages (needs fzf)
+  -r, --recent        last 20 explicit installs, newest last
+  -u, --undocumented  explicit packages with no reason in docs/packages.md
+                      or ~/.secrets/packages (exit 1 if any)
+  -h, --help          show this help'
+  }
 
   # Last 20 explicit installs, newest at the bottom. Dependencies and upgrades
   # are skipped; the history only reaches back as far as /var/log/pacman.log.
-  pkgs-recent() {
+  _pkgs_recent() {
     awk 'NR == FNR { explicit[$1]; next }
          /\[ALPM\] installed/ && ($4 in explicit) { print substr($1, 2, 10), $4 }' \
       <(pacman -Qqe) /var/log/pacman.log | tail -20
   }
 
   # Explicit packages with no reason in the public or private list.
-  pkgs-undocumented() {
+  _pkgs_undocumented() {
     [[ -r $_pkgs_doc ]] || return 0
-    LC_ALL=C comm -23 \
+    local missing
+    missing=$(LC_ALL=C comm -23 \
       <(pacman -Qqe | LC_ALL=C sort) \
       <({ grep -oP '^\| `\K[^`]+' "$_pkgs_doc"
-          [[ -r $_pkgs_private ]] && cut -d= -f1 "$_pkgs_private"; } | LC_ALL=C sort -u)
+          [[ -r $_pkgs_private ]] && cut -d= -f1 "$_pkgs_private"; } | LC_ALL=C sort -u))
+    [[ -z $missing ]] && return 0
+    print -r -- "$missing"
+    return 1
+  }
+
+  pkgs() {
+    if (( $# > 1 )); then
+      _pkgs_usage >&2
+      return 2
+    fi
+    case ${1-} in
+      '')
+        if ! command -v fzf >/dev/null 2>&1; then
+          print -u2 -r -- "pkgs: fzf is required to browse; see pkgs --help"
+          return 1
+        fi
+        pacman -Qqe | fzf --preview 'pacman -Qi {}'
+        ;;
+      -r|--recent) _pkgs_recent ;;
+      -u|--undocumented) _pkgs_undocumented ;;
+      -h|--help) _pkgs_usage ;;
+      *)
+        print -u2 -r -- "pkgs: unknown option: $1"
+        _pkgs_usage >&2
+        return 2
+        ;;
+    esac
   }
 
   # After a successful `sudo pacman -S/-U`, remind about packages without a
@@ -47,7 +77,7 @@ if command -v pacman >/dev/null 2>&1; then
       for arg in "$@"; do [[ $arg == -[SU]* ]] && install=1; done
       if (( install )); then
         local -a missing
-        missing=( ${(f)"$(pkgs-undocumented)"} )
+        missing=( ${(f)"$(pkgs --undocumented)"} )
         (( $#missing )) && print -u2 -r -- \
           "pkgs: $#missing without a reason: ${(j:, :)missing} (add to docs/packages.md or ~/.secrets/packages)"
       fi

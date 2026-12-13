@@ -164,7 +164,7 @@ Project version files still override either global default.
 environment overrides. Keep that file outside the repository; never Stow or
 commit its contents.
 Shared interactive features live in `packages/zshrc/.config/zsh/`: helpers,
-tmx, Git, worktrees, commit suggestions, FZF, and pacman (`pkgs`, `pkgs-recent`, `pkgs-undocumented`, and a `sudo` wrapper that reports undocumented packages after `pacman -S/-U`). `.zshrc` sources them explicitly
+tmx, Git, worktrees, commit suggestions, FZF, and pacman (`pkgs` with `--recent`/`--undocumented`/`--help`, and a `sudo` wrapper that reports undocumented packages after `pacman -S/-U`). `.zshrc` sources them explicitly
 after Oh My Zsh, relative to its resolved entrypoint so existing Stow links work
 before restowing. Keep startup ordering visible and private overrides last.
 Oh My Zsh initializes completion once after setting plugin paths; do not run

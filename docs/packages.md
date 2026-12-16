@@ -87,6 +87,7 @@ call in `setup.sh`.
 | Package | Why |
 |---|---|
 | `networkmanager` | Network connections (Wi-Fi and Ethernet) |
+| `iw` | Wi-Fi diagnostics: power-save state, link and station stats, and `iw event` for scan logging. Used to trace the PoE2 latency spikes to NetworkManager's background scan |
 | `bluez` | Bluetooth stack |
 | `bluez-utils` | Bluetooth command-line tools such as `bluetoothctl` |
 | `blueman` | Bluetooth GUI |

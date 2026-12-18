@@ -342,9 +342,9 @@ The full profile installs the declared mise tools on all supported distros;
 it does not install overlapping distro packages, nvm, Bob, or the Python tldr
 client. The slim/server profiles do not install the mise toolset. Existing
 installations are retained; no migration removes user binaries or npm globals.
-Stow, tmux, htop, shell frameworks, and Python applications such as llm keep
-their existing installers. eza is part of the shared mise baseline; uv is
-machine-local and is not installed separately by setup. RHEL is not supported
+Stow, tmux, htop, and shell frameworks keep their existing installers. eza is
+part of the shared mise baseline; uv and llm (with its llm-openrouter plugin)
+are machine-local entries in `config.local.toml` and are not installed by setup. RHEL is not supported
 by `setup.sh`; limited RHEL machines use
 direct Stow and `mise install` with their existing system tools. GNOME keybindings are
 applied only when supported, including the Swedish (US) layout (`se+us`):

@@ -322,14 +322,6 @@ if [ "$PROFILE" = "full" ]; then
   mise reshim
   success "Configured development tools installed via mise"
 
-  # llm
-  if command -v llm &>/dev/null; then
-    info "llm already installed"
-  else
-    pipx install llm
-    success "llm installed"
-  fi
-
 else
   info "Profile: $PROFILE — skipping dev tools"
 fi

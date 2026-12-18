@@ -217,7 +217,7 @@ class MiseTests(unittest.TestCase):
 
     def test_bootstrap_installs_declared_tools_without_rewriting_config(self):
         log = self.home / "bootstrap-log"
-        for name in ("mise", "llm", "curl"):
+        for name in ("mise", "curl"):
             mock = self.home / ".local/bin" / name
             mock.unlink(missing_ok=True)
             mock.write_text('#!/bin/sh\nprintf "%s %s\\n" "$PWD" "$*" >> "$HOME/bootstrap-log"\n')

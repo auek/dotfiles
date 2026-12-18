@@ -116,7 +116,7 @@ fi
 
 if [ "$PROFILE" = "full" ]; then
   require_commands htop ssh sqlite3
-  require_zsh_commands mise node npm npx nvim bat eza tldr lazygit fastfetch rg fd fzf llm
+  require_zsh_commands mise node npm npx nvim bat eza tldr lazygit fastfetch rg fd fzf
   run 'zsh -lic '\''test "$(node --version)" = "v$(mise current node)" && node -e "process.release.lts || process.exit(1)" && mise exec -- nvim --version >/dev/null'\'''
 fi
 

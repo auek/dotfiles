@@ -6,7 +6,7 @@
 
   "modules-left": ["hyprland/workspaces"],
   "modules-center": [],
-  "modules-right": ["network", "pulseaudio", "group/aibar", "clock"],
+  "modules-right": ["custom/keep-awake", "network", "pulseaudio", "group/aibar", "clock"],
 
   "hyprland/workspaces": {
     "format": "{name}",
@@ -31,6 +31,14 @@
     "signal": 13,
     "tooltip": true,
     "on-click": "ai-usagebar-tui"
+  },
+
+  "custom/keep-awake": {
+    "exec": "keep-awake status",
+    "return-type": "json",
+    "interval": 60,
+    "signal": 14,
+    "on-click": "keep-awake toggle"
   },
 
   "pulseaudio": {

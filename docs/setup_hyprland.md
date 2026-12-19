@@ -249,6 +249,15 @@ After editing `~/.config/hypr/hypridle.conf`, apply the idle policy with
 `systemctl --user restart hypridle.service`; `hyprctl reload` does not reload it.
 Inspect failures with `journalctl --user -u hypridle.service -b`.
 
+Idle follows keyboard and mouse input only. `hypridle.conf` sets
+`ignore_dbus_inhibit`, `ignore_systemd_inhibit`, and `ignore_wayland_inhibit`,
+so no program (for example a Firefox tab with a playing video) can keep the
+display on or block suspend. To stay awake on purpose, such as during a long
+install, press `Super+Ctrl+A` (or click the Waybar pill) to run `keep-awake
+toggle`. It stops `hypridle.service`, shows a Waybar indicator and a
+notification, and pressing it again starts the service. A stopped service is
+started again at the next login.
+
 ## Local assets and key bindings
 
 Place a local wallpaper per theme at

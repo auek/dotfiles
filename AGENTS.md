@@ -66,7 +66,7 @@ dotfiles/
     ├── foot/.config/foot/    # Foot terminal config
     ├── themes/.local/        # Theme packs (including tmux modes/menus) plus theme-set, swaybg-current, and foot-reload
     ├── gtk/.config/          # GTK3 and GTK4 theme settings
-    ├── hypr/                # Hyprland Lua config, custom Swedish (US) keymap, activity-based media controls, the snippet-type picker, and session systemd units (cliphist, swaybg)
+    ├── hypr/                # Hyprland Lua config, custom Swedish (US) keymap, activity-based media controls, the snippet-type picker, the `keep-awake` hypridle toggle, and session systemd units (cliphist, swaybg)
     ├── waybar/.config/waybar/
     ├── wofi/.config/wofi/
     ├── mimeapps/.config/mimeapps.list # Default applications (Firefox as browser)

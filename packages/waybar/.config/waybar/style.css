@@ -57,6 +57,7 @@ tooltip label {
 }
 
 #aibar,
+#custom-keep-awake,
 #pulseaudio,
 #network,
 #tray,
@@ -68,10 +69,15 @@ tooltip label {
 }
 
 #aibar:hover,
+#custom-keep-awake:hover,
 #pulseaudio:hover,
 #network:hover,
 #clock:hover {
     background: @raised;
+}
+
+#custom-keep-awake {
+    color: @warning;
 }
 
 #pulseaudio.muted {

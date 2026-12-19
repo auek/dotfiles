@@ -118,6 +118,8 @@ call in `setup.sh`.
 | `ddcutil` | Monitor brightness over DDC/CI (`br` helpers in the zsh package) |
 | `python-pip` | Python package installer |
 | `python-pipx` | Isolated Python CLI tools |
+| `gcc` | C compiler; needed to build Neovim tree-sitter parsers and other native code (`setup.sh`) |
+| `make` | Runs the repo's `Makefile` stow targets and builds native code (`setup.sh`, including servers) |
 | `docker` | Containers, for the dotfiles test harness and other projects |
 | `docker-buildx` | Docker build plugin |
 | `docker-compose` | Docker Compose, for multi-container setups such as the test harness |
@@ -142,6 +144,8 @@ call in `setup.sh`.
 | `spotify-launcher` | Spotify |
 | `songrec` | Identify songs, like Shazam |
 | `spek` | Audio spectrum analyzer |
+| `ffmpeg` | Audio and video conversion on the command line. Also a dependency of `firefox` and others, but installed explicitly (`setup.sh`, not on servers) |
+| `imagemagick` | `magick`, for image conversion, resizing, and scripting (`setup.sh`, not on servers) |
 | `ffmpeg4.4` | Spotify local file playback, per the [Arch Wiki](https://wiki.archlinux.org/title/Spotify); verified: playback stops working without it |
 | `rpi-imager` | Flash Raspberry Pi SD cards |
 

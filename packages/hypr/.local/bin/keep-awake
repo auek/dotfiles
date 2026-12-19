@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Keep the PC awake on purpose by pausing hypridle, the only idle policy.
+# Hypridle ignores every program's inhibit request, so this is the one switch.
+# Usage: keep-awake [toggle|status]
+#   toggle  stop or start hypridle.service and notify
+#   status  Waybar JSON; empty (hidden) while auto-suspend is on
+# A stopped hypridle comes back at the next login via hyprland-session.target.
+set -euo pipefail
+
+unit=hypridle.service
+waybar_signal=14 # matches "signal" of custom/keep-awake in the Waybar config
+
+idle_policy_active() { systemctl --user is-active --quiet "$unit"; }
+
+case "${1:-toggle}" in
+    toggle)
+        if idle_policy_active; then
+            systemctl --user stop "$unit"
+            notify-send -t 2000 "Keep awake on" "Auto-suspend paused"
+        else
+            systemctl --user start "$unit"
+            notify-send -t 2000 "Keep awake off" "Auto-suspend resumed"
+        fi
+        pkill -RTMIN+"$waybar_signal" waybar || true
+        ;;
+    status)
+        if idle_policy_active; then
+            printf '{"text":""}\n'
+        else
+            printf '{"text":"󰅶","tooltip":"Auto-suspend is paused (hypridle stopped)\\nSUPER+CTRL+A to resume"}\n'
+        fi
+        ;;
+    *)
+        echo "Usage: keep-awake [toggle|status]" >&2
+        exit 2
+        ;;
+esac

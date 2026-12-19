@@ -63,6 +63,7 @@ bind(main_mod .. " + SPACE", hl.dsp.window.float({ action = "toggle" }), "Toggle
 bind(main_mod .. " + V", hl.dsp.exec_cmd(clipboard_history), "Clipboard history")
 bind(main_mod .. " + S", hl.dsp.exec_cmd("snippet-type"), "Snippet picker")
 bind(main_mod .. " + F1", hl.dsp.exec_cmd("keybinds"), "Show keybinds")
+bind(main_mod .. " + CTRL + A", hl.dsp.exec_cmd("keep-awake toggle"), "Toggle keep awake (pause auto-suspend)")
 bind("Print", hl.dsp.exec_cmd(screenshot), "Screenshot to clipboard")
 bind("SHIFT + Print", hl.dsp.exec_cmd(screenshot_monitor), "Screenshot focused monitor to clipboard")
 
